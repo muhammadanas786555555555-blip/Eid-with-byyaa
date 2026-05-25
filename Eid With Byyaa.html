@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid With Byyaa 🌙✨</title>
+    <!-- Tailwind CSS for sleek layouts -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .heading-font {
+            font-family: 'Quicksand', sans-serif;
+        }
+        /* Custom Glassmorphism */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(244, 63, 94, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-card:hover {
+            border-color: rgba(244, 63, 94, 0.35);
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.15);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e1b4b;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f43f5e;
+        }
+        /* Glow Effects */
+        .pink-glow {
+            text-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
+        }
+        .blue-glow {
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+        }
+        /* Background space particles canvas */
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Interactive Flash Animation */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+        .bg-glow-orb {
+            animation: pulseGlow 8s infinite ease-in-out;
+        }
+        /* Waveform Animation CSS */
+        .bar {
+            width: 4px;
+            height: 10px;
+            background-color: #f43f5e;
+            border-radius: 2px;
+            display: inline-block;
+            margin: 0 2px;
+            transition: transform 0.1s ease;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Ambient Space Background Elements -->
+    <canvas id="space-canvas"></canvas>
+    <div class="fixed top-[-10%] left-[-10%] w-[50vw] height-[50vw] bg-indigo-950/20 rounded-full blur-[120px] pointer-events-none z-0 bg-glow-orb"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[50vw] height-[50vw] bg-rose-950/20 rounded-full blur-[120px] pointer-events-none z-0 bg-glow-orb" style="animation-delay: -4s;"></div>
+
+    <!-- Music / Control Layer -->
+    <div class="fixed top-6 right-6 z-50 flex items-center gap-3">
+        <button id="music-toggle" class="glass-card w-12 h-12 rounded-full flex items-center justify-center text-rose-400 hover:text-rose-300 transition-all cursor-pointer">
+            <i id="music-icon" class="fas fa-volume-mute text-lg"></i>
+        </button>
+        <!-- Background Audio Element -->
+        <audio id="bg-audio" loop>
+            <source src="eid-bgm.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Easter Egg Indicator -->
+    <div class="fixed bottom-4 left-4 z-40 text-xs text-slate-600 font-mono select-none hover:text-rose-400/60 transition-all group duration-500 cursor-pointer" onclick="alert('🌙 Secret Track Discovered:\nYou are more special than you realize.')">
+        <i class="fas fa-heart-feather opacity-0 group-hover:opacity-100 transition-opacity mr-1"></i> [ hidden system node ]
+    </div>
+
+    <!-- ================= OPENING SCREEN ================= -->
+    <section id="opening-screen" class="fixed inset-0 w-full h-full z-50 bg-[#030712] flex flex-col items-center justify-center p-6 transition-all duration-1000">
+        <div class="text-center max-w-2xl z-10 flex flex-col items-center">
+            <!-- Animated Moon Layout -->
+            <div class="relative w-36 h-36 mb-8 flex items-center justify-center">
+                <div class="absolute inset-0 bg-rose-500/10 rounded-full blur-xl animate-pulse"></div>
+                <i class="fas fa-moon text-7xl text-amber-200 pink-glow transform -rotate-12 animate-bounce duration-1000" style="animation-duration: 4s;"></i>
+                <i class="fas fa-sparkles absolute top-2 right-2 text-rose-300 animate-ping text-xl"></i>
+                <i class="fas fa-star absolute bottom-4 left-2 text-sky-300 animate-pulse text-sm"></i>
+            </div>
+
+            <!-- Typing text block container -->
+            <div class="min-h-[4rem] px-4">
+                <h1 id="typing-text-1" class="heading-font text-xl md:text-2xl text-slate-300 font-medium leading-relaxed"></h1>
+            </div>
+
+            <!-- Portal Action Trigger -->
+            <button id="enter-btn" class="mt-12 glass-card px-8 py-3 rounded-full text-rose-300 heading-font font-medium tracking-wide flex items-center gap-3 hover:bg-rose-500/10 transition-all duration-300 scale-95 opacity-0 cursor-pointer transform translate-y-4">
+                <span>Enter Byyaa’s World</span> 
+                <i class="fas fa-wand-magic-sparkles text-sm animate-pulse"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= MAIN SITE WRAPPER ================= -->
+    <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-1000 max-w-4xl mx-auto px-4 pt-16 pb-32">
+        
+        <!-- HEADER HERO -->
+        <header class="text-center mb-16 relative">
+            <h1 class="heading-font text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-indigo-200 to-sky-300 pink-glow mb-2">
+                Eid With Byyaa 🌙✨
+            </h1>
+            <p class="text-slate-400 text-sm font-mono tracking-widest uppercase">exclusive memory timeline</p>
+        </header>
+
+        <!-- ================= SECTION 1: EID GREETING ================= -->
+        <section class="mb-24">
+            <div class="glass-card rounded-3xl p-8 md:p-12 text-center relative overflow-hidden group">
+                <!-- Inner decorative accents -->
+                <div class="absolute -top-12 -right-12 w-24 h-24 bg-rose-500/10 rounded-full blur-xl group-hover:bg-rose-500/20 transition-all"></div>
+                
+                <i class="fas fa-om text-rose-400/20 text-7xl absolute bottom-4 right-6 pointer-events-none transform rotate-12"></i>
+                
+                <h2 class="heading-font text-2xl md:text-3xl font-bold text-rose-300 mb-6 flex items-center justify-center gap-2">
+                    <span class="animate-pulse">✨</span> Eid Mubarak Byyaaa 🌙
+                </h2>
+                
+                <p class="text-slate-200 text-lg leading-relaxed max-w-2xl mx-auto font-light">
+                    I hope your days stay full of peace, smiles, comfort, and beautiful little moments. Thank you for becoming such a special part of my life.
+                </p>
+
+                <!-- Floating Interactive Elements inside message card -->
+                <div class="flex justify-center gap-6 mt-8 text-rose-400/80">
+                    <span class="animate-bounce" style="animation-delay: 0.2s;"><i class="fas fa-heart text-xl"></i></span>
+                    <span class="animate-bounce" style="animation-delay: 0.5s;"><i class="fas fa-sparkles text-xl"></i></span>
+                    <span class="animate-bounce" style="animation-delay: 0.8s;"><i class="fas fa-star text-xl"></i></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: OUR MEMORIES ================= -->
+        <section class="mb-24">
+            <h3 class="heading-font text-xl md:text-2xl font-bold text-sky-300 mb-8 flex items-center gap-3">
+                <i class="fas fa-hourglass-half text-sm text-rose-400"></i> The Frequency Logs
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Memory Box 1 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center justify-between transition-all transform hover:-translate-y-1 group cursor-default">
+                    <div>
+                        <h4 class="font-bold text-lg text-rose-300 mb-1 group-hover:pink-glow transition-all">enemy now 🔪</h4>
+                        <p class="text-xs text-slate-400">Current status paradigm pending truce.</p>
+                    </div>
+                    <span class="text-2xl opacity-60 group-hover:opacity-100 transform group-hover:rotate-12 transition-all">🥷</span>
+                </div>
+                <!-- Memory Box 2 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center justify-between transition-all transform hover:-translate-y-1 group cursor-default">
+                    <div>
+                        <h4 class="font-bold text-lg text-amber-200 mb-1 group-hover:blue-glow transition-all">crazyyyyy</h4>
+                        <p class="text-xs text-slate-400">Pure chaotic brainrot sync achieved.</p>
+                    </div>
+                    <span class="text-2xl opacity-60 group-hover:opacity-100 transform group-hover:scale-120 transition-all">🤪</span>
+                </div>
+                <!-- Memory Box 3 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center justify-between transition-all transform hover:-translate-y-1 group cursor-default">
+                    <div>
+                        <h4 class="font-bold text-lg text-emerald-300 mb-1 transition-all">independent girl 😎</h4>
+                        <p class="text-xs text-slate-400">Needs no backup, answers to nobody.</p>
+                    </div>
+                    <span class="text-2xl opacity-60 group-hover:opacity-100 transition-all">👑</span>
+                </div>
+                <!-- Memory Box 4 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center justify-between transition-all transform hover:-translate-y-1 group cursor-default">
+                    <div>
+                        <h4 class="font-bold text-lg text-red-400 mb-1 transition-all">SHUT UPPPPP 😤</h4>
+                        <p class="text-xs text-slate-400">High volume interaction standard protocol.</p>
+                    </div>
+                    <span class="text-2xl opacity-60 group-hover:opacity-100 transform group-hover:shake transition-all">🤫</span>
+                </div>
+                <!-- Memory Box 5 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center justify-between transition-all transform hover:-translate-y-1 group cursor-default">
+                    <div>
+                        <h4 class="font-bold text-lg text-sky-300 mb-1 transition-all">we enjoy everyday 😝</h4>
+                        <p class="text-xs text-slate-400">Making standard dark cycles cinematic.</p>
+                    </div>
+                    <span class="text-2xl opacity-60 group-hover:opacity-100 transition-all">✨</span>
+                </div>
+                <!-- Memory Box 6 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center justify-between transition-all transform hover:-translate-y-1 group cursor-default">
+                    <div>
+                        <h4 class="font-bold text-lg text-purple-300 mb-1 transition-all">you are crazy only for me 😭</h4>
+                        <p class="text-xs text-slate-400">A targeted, locked-in chaotic distribution.</p>
+                    </div>
+                    <span class="text-2xl opacity-60 group-hover:opacity-100 transition-all">🤍</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: WHAT MAKES YOU SPECIAL ================= -->
+        <section class="mb-24">
+            <h3 class="heading-font text-xl md:text-2xl font-bold text-indigo-300 mb-8 flex items-center gap-3">
+                <i class="fas fa-fingerprint text-sm text-rose-400"></i> The Profile Analysis
+            </h3>
+            
+            <div class="space-y-4">
+                <!-- Trait 1 -->
+                <div class="glass-card p-6 rounded-2xl flex gap-4 items-start group">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 shrink-0 group-hover:bg-rose-500/20 transition-all">
+                        <i class="fas fa-heart text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-200 group-hover:text-rose-300 transition-colors">Your Caring Side</h4>
+                        <p class="text-slate-400 text-sm mt-1 leading-relaxed">You notice small things that most people ignore.</p>
+                    </div>
+                </div>
+                <!-- Trait 2 -->
+                <div class="glass-card p-6 rounded-2xl flex gap-4 items-start group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 shrink-0 group-hover:bg-amber-500/20 transition-all">
+                        <i class="fas fa-face-laugh-beam text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-200 group-hover:text-amber-200 transition-colors">Your Humor</h4>
+                        <p class="text-slate-400 text-sm mt-1 leading-relaxed">You can turn even random conversations into unforgettable memories.</p>
+                    </div>
+                </div>
+                <!-- Trait 3 -->
+                <div class="glass-card p-6 rounded-2xl flex gap-4 items-start group">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 shrink-0 group-hover:bg-sky-500/20 transition-all">
+                        <i class="fas fa-shield-halved text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-200 group-hover:text-sky-300 transition-colors">Your Honest Nature</h4>
+                        <p class="text-slate-400 text-sm mt-1 leading-relaxed">You say things deeply and honestly, even when they are difficult.</p>
+                    </div>
+                </div>
+                <!-- Trait 4 -->
+                <div class="glass-card p-6 rounded-2xl flex gap-4 items-start group">
+                    <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 shrink-0 group-hover:bg-red-500/20 transition-all">
+                        <i class="fas fa-face-angry text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-200 group-hover:text-red-300 transition-colors">Your Cute Angry Mode 😤</h4>
+                        <p class="text-slate-400 text-sm mt-1 leading-relaxed">Even your fake anger somehow feels adorable.</p>
+                    </div>
+                </div>
+                <!-- Trait 5 -->
+                <div class="glass-card p-6 rounded-2xl flex gap-4 items-start group">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 shrink-0 group-hover:bg-purple-500/20 transition-all">
+                        <i class="fas fa-couch text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-200 group-hover:text-purple-300 transition-colors">Your Presence</h4>
+                        <p class="text-slate-400 text-sm mt-1 leading-relaxed">You became comfort without even trying.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: INTERACTIVE FUN SECTION ================= -->
+        <section class="mb-24">
+            <h3 class="heading-font text-xl md:text-2xl font-bold text-rose-300 mb-4 flex items-center gap-3">
+                <i class="fas fa-gamepad text-sm text-sky-400"></i> Decision Grid Matrix
+            </h3>
+            <p class="text-slate-400 text-xs mb-6 font-mono">[ Click options to query live responses ]</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                <button onclick="triggerResponse('crazy')" class="glass-card p-3 rounded-xl text-xs md:text-sm text-slate-300 hover:text-rose-300 font-medium active:scale-95 transition-all cursor-pointer">Am I still crazy?</button>
+                <button onclick="triggerResponse('annoying')" class="glass-card p-3 rounded-xl text-xs md:text-sm text-slate-300 hover:text-sky-300 font-medium active:scale-95 transition-all cursor-pointer">Who is more annoying?</button>
+                <button onclick="triggerResponse('cares')" class="glass-card p-3 rounded-xl text-xs md:text-sm text-slate-300 hover:text-emerald-300 font-medium active:scale-95 transition-all cursor-pointer">Who cares more?</button>
+                <button onclick="triggerResponse('drama')" class="glass-card p-3 rounded-xl text-xs md:text-sm text-slate-300 hover:text-amber-300 font-medium active:scale-95 transition-all cursor-pointer">Who starts drama more?</button>
+            </div>
+
+            <!-- Dynamic Output Box -->
+            <div id="interactive-output" class="glass-card min-h-[4rem] rounded-xl p-4 flex items-center justify-center border-dashed border-rose-500/30 text-center font-mono text-sm text-rose-300/80">
+                Awaiting input trace selection...
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: VOICE MESSAGE SECTION ================= -->
+        <section class="mb-24">
+            <div class="glass-card p-8 rounded-3xl text-center max-w-xl mx-auto border-sky-500/20 relative">
+                <h3 class="heading-font text-xl font-bold text-slate-200 mb-2">A Small Message For You 🎙️</h3>
+                <p class="text-sm text-slate-400 mb-6 font-light">Thank you for making simple conversations feel special.</p>
+                
+                <!-- Graphic Audio Control Panel -->
+                <div class="bg-slate-950/40 p-4 rounded-2xl flex items-center gap-4 justify-between border border-slate-800">
+                    <button id="player-play-btn" class="w-10 h-10 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 flex items-center justify-center transition-all shrink-0 cursor-pointer">
+                        <i id="player-icon" class="fas fa-play text-xs ml-0.5"></i>
+                    </button>
+                    <!-- Audio Track Status / Equalizer Container -->
+                    <div class="flex-1 flex items-center justify-center gap-0.5 h-10" id="waveform-container">
+                        <!-- Bars dynamically scaled via script -->
+                    </div>
+                    <span id="player-timer" class="text-xs font-mono text-slate-500 select-none">0:00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: FUNNY CHAT ENERGY ================= -->
+        <section class="mb-24">
+            <h3 class="heading-font text-xl md:text-2xl font-bold text-amber-200 mb-6 flex items-center gap-3">
+                <i class="fas fa-comment-alt-lines text-sm text-rose-400"></i> Sync Terminal Chat
+            </h3>
+            
+            <div class="glass-card rounded-2xl p-4 md:p-6 min-h-[320px] max-h-[320px] overflow-y-auto flex flex-col gap-3 border-slate-800" id="chat-stream-box">
+                <!-- Messages appended chronologically via Script engine -->
+            </div>
+        </section>
+
+        <!-- ================= SECTION 7: SPECIAL EID ACTIVITY ================= -->
+        <section class="mb-24">
+            <h3 class="heading-font text-xl md:text-2xl font-bold text-indigo-300 mb-2 flex items-center gap-3">
+                Today’s Eid Challenge 🎯
+            </h3>
+            <p class="text-xs text-slate-400 font-mono mb-6">[ Click items to permanently clear or complete challenges ]</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <div onclick="this.classList.toggle('opacity-40'); this.classList.toggle('line-through')" class="glass-card p-4 rounded-xl cursor-pointer hover:bg-slate-900/40 transition-all flex items-center gap-3">
+                    <div class="w-6 h-6 rounded-full bg-rose-500/10 text-rose-400 flex items-center justify-center text-xs font-mono shrink-0">1</div>
+                    <span class="text-sm text-slate-300">Describe me in 3 words</span>
+                </div>
+                <div onclick="this.classList.toggle('opacity-40'); this.classList.toggle('line-through')" class="glass-card p-4 rounded-xl cursor-pointer hover:bg-slate-900/40 transition-all flex items-center gap-3">
+                    <div class="w-6 h-6 rounded-full bg-amber-500/10 text-amber-400 flex items-center justify-center text-xs font-mono shrink-0">2</div>
+                    <span class="text-sm text-slate-300">Favorite memory?</span>
+                </div>
+                <div onclick="this.classList.toggle('opacity-40'); this.classList.toggle('line-through')" class="glass-card p-4 rounded-xl cursor-pointer hover:bg-slate-900/40 transition-all flex items-center gap-3">
+                    <div class="w-6 h-6 rounded-full bg-sky-500/10 text-sky-400 flex items-center justify-center text-xs font-mono shrink-0">3</div>
+                    <span class="text-sm text-slate-300">Most annoying habit?</span>
+                </div>
+                <div onclick="this.classList.toggle('opacity-40'); this.classList.toggle('line-through')" class="glass-card p-4 rounded-xl cursor-pointer hover:bg-slate-900/40 transition-all flex items-center gap-3">
+                    <div class="w-6 h-6 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center text-xs font-mono shrink-0">4</div>
+                    <span class="text-sm text-slate-300">Funniest moment?</span>
+                </div>
+                <div onclick="this.classList.toggle('opacity-40'); this.classList.toggle('line-through')" class="glass-card p-4 rounded-xl cursor-pointer hover:bg-slate-900/40 transition-all flex items-center gap-3 sm:col-span-2 md:col-span-1">
+                    <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xs font-mono shrink-0">5</div>
+                    <span class="text-sm text-slate-300">What changed after we met?</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 8: FINAL EMOTIONAL PAGE ================= -->
+        <section class="text-center mt-32 relative">
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-500/20 to-transparent mb-16"></div>
+            
+            <div class="inline-block relative w-24 h-24 mb-6">
+                <div class="absolute inset-0 bg-sky-500/10 rounded-full blur-lg animate-pulse"></div>
+                <i class="fas fa-moon text-5xl text-slate-300 absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"></i>
+                <i class="fas fa-stars text-rose-400/80 absolute top-1 right-2 text-lg animate-ping"></i>
+            </div>
+
+            <div class="min-h-[8rem] max-w-xl mx-auto px-4 mb-8">
+                <p id="final-typed" class="heading-font text-lg md:text-xl text-slate-300 font-light leading-relaxed"></p>
+            </div>
+
+            <!-- FINAL CELEBRATION BUTTON -->
+            <button id="final-crazy-btn" class="glass-card px-8 py-4 rounded-full text-rose-300 heading-font font-medium tracking-wide border-rose-500/30 hover:bg-rose-500/10 transition-all duration-300 text-sm active:scale-95 cursor-pointer shadow-lg shadow-rose-950/20">
+                Click If You Still Think I’m Crazy 😝
+            </button>
+
+            <!-- Final Secret Reveal Text Field -->
+            <div id="final-reveal-box" class="mt-8 opacity-0 max-w-md mx-auto transition-all duration-700 transform scale-95 h-0 overflow-hidden">
+                <div class="glass-card bg-rose-950/10 border-rose-500/20 p-4 rounded-xl font-mono text-sm text-rose-300">
+                    Okay maybe I’m a little crazy… but only for special people 😭✨
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Vanilla Code Orchestration Script Engine -->
+    <script>
+        // Global variables & elements
+        const openingScreen = document.getElementById('opening-screen');
+        const mainContent = document.getElementById('main-content');
+        const enterBtn = document.getElementById('enter-btn');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const bgAudio = document.getElementById('bg-audio');
+        
+        let audioCtx = null;
+        let oscillator = null;
+        let isSynthesizing = false;
+
+        // Custom particles system setup
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Build continuous space vectors
+        for(let i=0; i<80; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.5,
+                alpha: Math.random(),
+                speed: 0.02 + Math.random() * 0.03
+            });
+        }
+
+        function renderSpace() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            for(let star of stars) {
+                star.alpha += star.speed;
+                if(star.alpha > 1 || star.alpha < 0) star.speed = -star.speed;
+                ctx.globalAlpha = Math.abs(star.alpha);
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            requestAnimationFrame(renderSpace);
+        }
+        renderSpace();
+
+        // Typing Effect Engine
+        function runTypingEffect(text, elementId, speed, callback) {
+            let i = 0;
+            const elem = document.getElementById(elementId);
+            elem.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    elem.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        // Initialize First Section Text Sequence
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                runTypingEffect(
+                    "Some people make ordinary days feel special… and you are one of them.", 
+                    "typing-text-1", 
+                    55, 
+                    () => {
+                        enterBtn.classList.remove('opacity-0', 'scale-95', 'translate-y-4');
+                        enterBtn.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+                    }
+                );
+            }, 800);
+        });
+
+        // Synthetic ambient background backup generator if user audio file is empty
+        function playBackupSynth(stop = false) {
+            if (stop) {
+                if (oscillator) { try { oscillator.stop(); } catch(e){} }
+                isSynthesizing = false;
+                return;
+            }
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (isSynthesizing) return;
+                
+                oscillator = audioCtx.createOscillator();
+                let gainNode = audioCtx.createGain();
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(140, audioCtx.currentTime); // Deep warm ambient pitch
+                gainNode.gain.setValueAtTime(0.04, audioCtx.currentTime); // Soft volume layout
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                isSynthesizing = true;
+            } catch(e) { console.log("Synth routing inactive"); }
+        }
+
+        // Audio state management logic
+        let audioPlaying = false;
+        function toggleSystemAudio(state = null) {
+            const targetState = state !== null ? state : !audioPlaying;
+            if (targetState) {
+                bgAudio.play().then(() => {
+                    musicIcon.className = "fas fa-volume-high text-lg animate-pulse";
+                    audioPlaying = true;
+                }).catch(() => {
+                    // Fallback to internal synthesis matrix if source file is missing
+                    playBackupSynth();
+                    musicIcon.className = "fas fa-waveform text-lg animate-pulse";
+                    audioPlaying = true;
+                });
+            } else {
+                bgAudio.pause();
+                playBackupSynth(true);
+                musicIcon.className = "fas fa-volume-mute text-lg";
+                audioPlaying = false;
+            }
+        }
+        musicToggle.addEventListener('click', () => toggleSystemAudio());
+
+        // Screen transitioning handler
+        enterBtn.addEventListener('click', () => {
+            toggleSystemAudio(true); // Initiate audio engine on user transaction path
+            openingScreen.classList.add('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                openingScreen.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                setTimeout(() => {
+                    mainContent.classList.remove('opacity-0');
+                    mainContent.classList.add('opacity-100');
+                    // Fire sequential script loads
+                    runChatStreamEngine();
+                    runFinalSequenceTrigger();
+                }, 50);
+            }, 1000);
+        });
+
+        // Decision Array responses
+        function triggerResponse(key) {
+            const outBox = document.getElementById('interactive-output');
+            outBox.classList.remove('pink-glow', 'blue-glow');
+            
+            let reply = "";
+            if(key === 'crazy') reply = "Definitely you 😭";
+            else if(key === 'annoying') reply = "No answer found because both are crazy.";
+            else if(key === 'cares') reply = "Independent girl detected 😎";
+            else if(key === 'drama') reply = "Enemy mode activated 🔪";
+            
+            outBox.innerHTML = `<span class="animate-fade-in text-slate-100 font-sans font-semibold text-base">${reply}</span>`;
+        }
+
+        // Section 5 Voice Message Waveform Generation Logic
+        const waveContainer = document.getElementById('waveform-container');
+        const barCount = 28;
+        let barElements = [];
+        
+        for(let i=0; i<barCount; i++) {
+            let bar = document.createElement('div');
+            bar.className = "bar";
+            waveContainer.appendChild(bar);
+            barElements.push(bar);
+        }
+
+        let waveInterval = null;
+        let voicePlaying = false;
+        const playerPlayBtn = document.getElementById('player-play-btn');
+        const playerIcon = document.getElementById('player-icon');
+        const playerTimer = document.getElementById('player-timer');
+
+        function animateWaveform() {
+            if(!voicePlaying) return;
+            barElements.forEach(bar => {
+                let scale = 1 + Math.random() * 2.5;
+                bar.style.transform = `scaleY(${scale})`;
+            });
+            setTimeout(animateWaveform, 120);
+        }
+
+        playerPlayBtn.addEventListener('click', () => {
+            voicePlaying = !voicePlaying;
+            if(voicePlaying) {
+                playerIcon.className = "fas fa-pause text-xs";
+                animateWaveform();
+                let elapsed = 0;
+                waveInterval = setInterval(() => {
+                    elapsed++;
+                    let mins = Math.floor(elapsed / 60);
+                    let secs = elapsed % 60;
+                    playerTimer.innerText = `${mins}:${secs < 10 ? '0':''}${secs}`;
+                    if(elapsed >= 14) { // Mock auto termination parameter loop
+                        clearInterval(waveInterval);
+                        playerPlayBtn.click();
+                        playerTimer.innerText = "0:14";
+                    }
+                }, 1000);
+            } else {
+                playerIcon.className = "fas fa-play text-xs ml-0.5";
+                clearInterval(waveInterval);
+                barElements.forEach(bar => bar.style.transform = `scaleY(1)`);
+            }
+        });
+
+        // Section 6 Interactive Live Fake Chat Engine System
+        const chatLogs = [
+            { text: "Byyaaaaa 😭", side: 'left' },
+            { text: "SHUT UPPPP 😤", side: 'right' },
+            { text: "crazyyyyy", side: 'left' },
+            { text: "enemy now 🔪", side: 'right' },
+            { text: "Astagfirullah 🙄", side: 'right' },
+            { text: "independent girl 😎", side: 'left' },
+            { text: "I need you but you don’t 😭", side: 'left' }
+        ];
+
+        function runChatStreamEngine() {
+            const chatBox = document.getElementById('chat-stream-box');
+            let idx = 0;
+
+            function pushMsg() {
+                if(idx >= chatLogs.length) {
+                    // Loop execution array sequence indefinitely
+                    setTimeout(() => {
+                        chatBox.innerHTML = '';
+                        idx = 0;
+                        pushMsg();
+                    }, 4000);
+                    return;
+                }
+                const data = chatLogs[idx];
+                const msgWrap = document.createElement('div');
+                msgWrap.className = `flex w-full ${data.side === 'right' ? 'justify-end' : 'justify-start'} animate-fade-in duration-300`;
+                
+                const msg = document.createElement('div');
+                msg.className = `max-w-[75%] rounded-2xl px-4 py-2 text-sm font-medium ${
+                    data.side === 'right' 
+                    ? 'bg-rose-500/20 text-rose-200 rounded-tr-none border border-rose-500/20' 
+                    : 'bg-slate-800/60 text-slate-200 rounded-tl-none border border-slate-700/50'
+                }`;
+                msg.innerText = data.text;
+                
+                msgWrap.appendChild(msg);
+                chatBox.appendChild(msgWrap);
+                chatBox.scrollTop = chatBox.scrollHeight;
+                
+                idx++;
+                setTimeout(pushMsg, 1500 + Math.random() * 1200);
+            }
+            pushMsg();
+        }
+
+        // Section 8 Terminal Run Sequence Loop
+        function runFinalSequenceTrigger() {
+            // Trigger intercept intersection observers
+            const target = document.getElementById('final-typed');
+            let fired = false;
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting && !fired) {
+                        fired = true;
+                        runTypingEffect(
+                            "No matter what name our bond has…\nI’m just grateful that you became part of my life.\n\nThank you for every laugh, every conversation, every moment. 🌙", 
+                            "final-typed", 
+                            40
+                        );
+                    }
+                });
+            }, { threshold: 0.1 });
+            observer.observe(target);
+        }
+
+        // Confetti Event Payload Dispatchers
+        const finalBtn = document.getElementById('final-crazy-btn');
+        finalBtn.addEventListener('click', () => {
+            // Standard burst sequence
+            confetti({
+                particleCount: 140,
+                spread: 80,
+                origin: { y: 0.8 },
+                colors: ['#f43f5e', '#3b82f6', '#fef08a', '#e0e7ff']
+            });
+
+            // Delayed secondary heart shape elements or high trajectory payload
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#f43f5e', '#ec4899']
+                });
+            }, 200);
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#f43f5e', '#ec4899']
+                });
+            }, 400);
+
+            // Display hidden modal text node container
+            const revealBox = document.getElementById('final-reveal-box');
+            revealBox.classList.remove('opacity-0', 'scale-95');
+            revealBox.classList.add('opacity-100', 'scale-100');
+            revealBox.style.height = "auto";
+        });
+    </script>
+</body>
+</html>
